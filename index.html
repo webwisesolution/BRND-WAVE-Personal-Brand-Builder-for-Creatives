@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BRND•WAVE | Personal Brand Builder for Creatives</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 30%, #0a0f1e, #03060c);
+            font-family: 'Inter', sans-serif;
+            color: #eef5ff;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF, #c084fc, #60a5fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .header p {
+            color: #9ca3af;
+            margin-top: 0.5rem;
+            font-weight: 400;
+            border-left: 3px solid #8b5cf6;
+            padding-left: 1rem;
+        }
+
+        /* grid layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.8rem;
+        }
+
+        /* cards */
+        .card {
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+        .card-header {
+            padding: 1.25rem 1.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        .card-header i {
+            color: #c084fc;
+            font-size: 1.4rem;
+        }
+        .card-body {
+            padding: 1.5rem 1.8rem;
+        }
+
+        /* form elements */
+        input, textarea, select {
+            background: #0f1422;
+            border: 1px solid #2d3a5e;
+            border-radius: 1rem;
+            padding: 0.7rem 1rem;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.3);
+        }
+        button {
+            background: linear-gradient(95deg, #7c3aed, #a855f7);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        button.secondary {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid #334155;
+        }
+        button.small {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .grid-portfolio {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .portfolio-card {
+            background: #0b1020;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid #2a2f45;
+            transition: all 0.2s;
+        }
+        .portfolio-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .portfolio-info {
+            padding: 0.7rem;
+        }
+        .portfolio-info h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .portfolio-info p {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+        .link-item, .booking-item {
+            background: #0f1422;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .link-preview-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .preview-link-btn {
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+            border: 1px solid #3b2c66;
+        }
+        .preview-link-btn:hover {
+            background: #7c3aed;
+            transform: scale(1.02);
+        }
+        .badge {
+            background: #1f2a48;
+            border-radius: 1rem;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .viewer-item {
+            background: #0c1122;
+            border-radius: 1rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+        }
+        hr {
+            border-color: #2a3455;
+            margin: 1rem 0;
+        }
+        @media (max-width: 900px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+        .avatar-sm {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #a78bfa;
+        }
+        .profile-preview-area {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            background: #0a0f1c;
+            padding: 1rem;
+            border-radius: 1.5rem;
+        }
+        .inline-icon {
+            margin-right: 6px;
+        }
+        .text-glow {
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-sparkles"></i> BRND•WAVE <span style="font-size: 1.2rem;">| Personal Brand Builder</span></h1>
+        <p>Auto Portfolio · Link-in-Bio · Smart Analytics · Booking Suite — built for musicians, artists & creators</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- LEFT COLUMN TOP: AUTO PORTFOLIO GENERATOR -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-images"></i> <span>✨ Auto Portfolio Generator</span>
+            </div>
+            <div class="card-body">
+                <div class="flex-between" style="margin-bottom: 1rem; flex-wrap: wrap; gap: 10px;">
+                    <input type="text" id="portfolioImgUrl" placeholder="Image URL (unsplash/picsum)" style="flex:2;" value="https://picsum.photos/id/100/300/200">
+                    <input type="text" id="portfolioTitle" placeholder="Title" style="flex:1;" value="Midnight Echoes">
+                    <input type="text" id="portfolioCat" placeholder="Category" style="flex:1;" value="Music Art">
+                    <button id="addPortfolioBtn"><i class="fas fa-plus"></i> Add Work</button>
+                </div>
+                <div id="portfolioGridContainer" class="grid-portfolio">
+                    <!-- dynamic portfolio cards -->
+                </div>
+                <p class="badge" style="display: inline-block; margin-top: 1rem;"><i class="fas fa-magic"></i> Auto-generates responsive gallery — add your best visuals</p>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN TOP: LINK-IN-BIO SYSTEM + BRAND PREVIEW -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-link"></i> <span>Link-in-Bio Studio + Preview</span>
+            </div>
+            <div class="card-body">
+                <!-- Profile Editor (part of brand) -->
+                <div style="margin-bottom: 1.2rem;">
+                    <label style="font-size:0.75rem; opacity:0.8;">🎨 CREATIVE PROFILE (editable)</label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+                        <input type="text" id="profileName" placeholder="Display name" value="Luna Maree" style="flex:2;">
+                        <input type="text" id="profileTitle" placeholder="Role / tagline" value="Producer & Visual Alchemist" style="flex:3;">
+                        <input type="text" id="profileAvatar" placeholder="Avatar URL" value="https://randomuser.me/api/portraits/women/44.jpg" style="flex:2;">
+                    </div>
+                    <textarea id="profileBio" rows="2" placeholder="Short bio" style="margin-top: 8px;">🌊 Dreamwave artist. Crafting sonic galaxies & visual stories. Book 1:1 creative sessions.</textarea>
+                </div>
+                <!-- Link Manager (add custom links) -->
+                <div class="flex-between" style="margin: 1rem 0 0.8rem 0;">
+                    <span><i class="fas fa-hashtag"></i> Social / Custom Links</span>
+                    <button id="addLinkBtn" class="small"><i class="fas fa-plus-circle"></i> Add link</button>
+                </div>
+                <div id="linksListContainer" style="max-height: 180px; overflow-y: auto; margin-bottom: 15px;">
+                    <!-- dynamic link list -->
+                </div>
+                <!-- Live Preview of Link-in-Bio block -->
+                <div style="background: linear-gradient(145deg, #0b0f1c, #010101); border-radius: 1.6rem; padding: 1rem; margin-top: 0.8rem; border: 1px solid #2d2f5e;">
+                    <div class="profile-preview-area">
+                        <img id="previewAvatar" class="avatar-sm" src="https://randomuser.me/api/portraits/women/44.jpg" alt="avatar">
+                        <div>
+                            <strong id="previewName" style="font-size: 1rem;">Luna Maree</strong>
+                            <div id="previewTitle" style="font-size: 0.7rem; color: #cbd5e1;">Producer & Visual Alchemist</div>
+                            <div id="previewBio" style="font-size: 0.7rem; margin-top: 4px;">🌊 Dreamwave artist...</div>
+                        </div>
+                    </div>
+                    <div id="linkPreviewButtons" class="link-preview-buttons">
+                        <!-- dynamic link previews -->
+                    </div>
+                    <div style="font-size: 0.7rem; text-align: center; margin-top: 0.6rem; opacity: 0.6;"><i class="fas fa-mobile-alt"></i> "Link-in-bio" live — share this digital business card</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEFT COLUMN BOTTOM: ANALYTICS (who viewed profile) -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-line"></i> <span>📊 Analytics • Profile Intelligence</span>
+            </div>
+            <div class="card-body">
+                <div class="flex-between">
+                    <div><i class="fas fa-eye"></i> <strong id="totalViewsCount">0</strong> total profile views</div>
+                    <button id="simulateViewBtn" class="secondary small"><i class="fas fa-user-plus"></i> Simulate new view</button>
+                </div>
+                <div style="margin: 1rem 0 0.5rem;"><i class="fas fa-users"></i> 👁️ Recent viewers (who viewed your brand)</div>
+                <div id="viewersListContainer" style="max-height: 200px; overflow-y: auto;">
+                    <!-- dynamic recent viewers -->
+                </div>
+                <div class="badge" style="margin-top: 12px; display: flex; gap: 10px;"><i class="fas fa-chart-simple"></i> Real-time reach: track who's checking your creative profile</div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN BOTTOM: BOOKING / CONTACT TOOLS -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-calendar-check"></i> <span>📅 Booking + Contact Hub</span>
+            </div>
+            <div class="card-body">
+                <form id="bookingForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="text" id="clientName" placeholder="Your name *" required>
+                        <input type="email" id="clientEmail" placeholder="Email *" required>
+                        <input type="date" id="bookingDate" required>
+                        <input type="text" id="bookingTime" placeholder="Time (e.g., 3PM GMT)" value="Flexible">
+                    </div>
+                    <textarea id="bookingMsg" rows="2" placeholder="Project idea / message..." style="margin: 10px 0;"></textarea>
+                    <button type="submit" id="submitBookingBtn"><i class="fas fa-paper-plane"></i> Send booking request</button>
+                </form>
+                <hr>
+                <div class="flex-between"><span><i class="fas fa-list-ul"></i> Upcoming requests / contacts</span><button id="clearBookingsBtn" class="secondary small">Clear all</button></div>
+                <div id="bookingsListContainer" style="max-height: 180px; overflow-y: auto; margin-top: 10px;">
+                    <!-- dynamic booking entries -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- STATE & STORAGE KEYS ----------
+    let portfolioItems = [];
+    let linksArray = [];
+    let profile = {
+        name: "Luna Maree",
+        title: "Producer & Visual Alchemist",
+        avatar: "https://randomuser.me/api/portraits/women/44.jpg",
+        bio: "🌊 Dreamwave artist. Crafting sonic galaxies & visual stories. Book 1:1 creative sessions."
+    };
+    
+    // analytics data
+    let totalViews = 0;
+    let viewers = [];  // each item { name, location, timeAgo }
+
+    // bookings data
+    let bookings = [];
+
+    // DOM elements
+    const portfolioContainer = document.getElementById("portfolioGridContainer");
+    const linksListContainer = document.getElementById("linksListContainer");
+    const linkPreviewDiv = document.getElementById("linkPreviewButtons");
+    const viewersContainer = document.getElementById("viewersListContainer");
+    const bookingsContainer = document.getElementById("bookingsListContainer");
+    const totalViewsSpan = document.getElementById("totalViewsCount");
+
+    // profile preview elements
+    const previewAvatar = document.getElementById("previewAvatar");
+    const previewName = document.getElementById("previewName");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewBio = document.getElementById("previewBio");
+
+    // inputs
+    const profileNameInput = document.getElementById("profileName");
+    const profileTitleInput = document.getElementById("profileTitle");
+    const profileAvatarInput = document.getElementById("profileAvatar");
+    const profileBioInput = document.getElementById("profileBio");
+
+    // Load from localStorage or init defaults
+    function loadData() {
+        const storedPortfolio = localStorage.getItem("brand_portfolio");
+        if(storedPortfolio) portfolioItems = JSON.parse(storedPortfolio);
+        else {
+            portfolioItems = [
+                { imgUrl: "https://picsum.photos/id/29/300/200", title: "Neon Reverie", category: "Album Art" },
+                { imgUrl: "https://picsum.photos/id/96/300/200", title: "Analog Waves", category: "Visuals" },
+                { imgUrl: "https://picsum.photos/id/169/300/200", title: "Solar Drift", category: "Music Video" }
+            ];
+        }
+
+        const storedLinks = localStorage.getItem("brand_links");
+        if(storedLinks) linksArray = JSON.parse(storedLinks);
+        else {
+            linksArray = [
+                { label: "Instagram", url: "https://instagram.com/creative" },
+                { label: "SoundCloud", url: "https://soundcloud.com/demo" },
+                { label: "Portfolio", url: "https://behance.net" }
+            ];
+        }
+
+        const storedProfile = localStorage.getItem("brand_profile");
+        if(storedProfile) profile = JSON.parse(storedProfile);
+        
+        // sync inputs
+        profileNameInput.value = profile.name;
+        profileTitleInput.value = profile.title;
+        profileAvatarInput.value = profile.avatar;
+        profileBioInput.value = profile.bio;
+
+        // analytics load
+        const storedViews = localStorage.getItem("brand_total_views");
+        const storedViewers = localStorage.getItem("brand_viewers");
+        if(storedViews) totalViews = parseInt(storedViews);
+        else totalViews = 42;
+        if(storedViewers) viewers = JSON.parse(storedViewers);
+        else {
+            viewers = [
+                { name: "Alex Chen", location: "Brooklyn, NY", timeAgo: "2 hours ago" },
+                { name: "Jordan Lee", location: "Los Angeles", timeAgo: "yesterday" },
+                { name: "Sam Rivera", location: "London, UK", timeAgo: "3 days ago" }
+            ];
+        }
+
+        const storedBookings = localStorage.getItem("brand_bookings");
+        if(storedBookings) bookings = JSON.parse(storedBookings);
+        else {
+            bookings = [
+                { client: "Maya James", email: "maya@creative.com", date: "2026-05-10", time: "4PM EST", message: "Mixing collab" },
+                { client: "Eliot Park", email: "eliot@music.com", date: "2026-05-15", time: "12PM GMT", message: "Visual identity" }
+            ];
+        }
+        renderAll();
+    }
+
+    function savePortfolio() { localStorage.setItem("brand_portfolio", JSON.stringify(portfolioItems)); }
+    function saveLinks() { localStorage.setItem("brand_links", JSON.stringify(linksArray)); }
+    function saveProfile() { localStorage.setItem("brand_profile", JSON.stringify(profile)); }
+    function saveAnalytics() { localStorage.setItem("brand_total_views", totalViews); localStorage.setItem("brand_viewers", JSON.stringify(viewers)); }
+    function saveBookings() { localStorage.setItem("brand_bookings", JSON.stringify(bookings)); }
+
+    // RENDER PORTFOLIO (AUTO GENERATOR)
+    function renderPortfolio() {
+        if(!portfolioContainer) return;
+        if(portfolioItems.length === 0) {
+            portfolioContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem;">✨ Add your first artwork above ✨</div>`;
+            return;
+        }
+        portfolioContainer.innerHTML = portfolioItems.map((item, idx) => `
+            <div class="portfolio-card">
+                <img src="${item.imgUrl}" onerror="this.src='https://placehold.co/300x200/2d2f5e/white?text=visual+preview'" alt="portfolio">
+                <div class="portfolio-info">
+                    <h4>${escapeHtml(item.title)}</h4>
+                    <p>${escapeHtml(item.category)}</p>
+                    <button class="small secondary" data-idx="${idx}" style="margin-top:5px; background:#2d2a4e;" onclick="removePortfolioItem(${idx})"><i class="fas fa-trash-alt"></i> Remove</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.removePortfolioItem = function(idx) {
+        portfolioItems.splice(idx, 1);
+        savePortfolio();
+        renderPortfolio();
+    }
+
+    // RENDER LINK MANAGER (list)
+    function renderLinkManager() {
+        if(!linksListContainer) return;
+        if(linksArray.length === 0) {
+            linksListContainer.innerHTML = `<div class="badge">No links yet — add socials, music, etc.</div>`;
+        } else {
+            linksListContainer.innerHTML = linksArray.map((link, idx) => `
+                <div class="link-item">
+                    <span><i class="fas fa-link"></i> <strong>${escapeHtml(link.label)}</strong> <span style="font-size:0.7rem;">${truncateUrl(link.url)}</span></span>
+                    <button class="small secondary" onclick="removeLink(${idx})"><i class="fas fa-times-circle"></i></button>
+                </div>
+            `).join('');
+        }
+        renderLinkPreview();
+    }
+
+    window.removeLink = function(idx) {
+        linksArray.splice(idx, 1);
+        saveLinks();
+        renderLinkManager();
+    }
+
+    function truncateUrl(url) { return url.length > 30 ? url.substring(0,27)+"..." : url; }
+
+    // Preview of link-in-bio buttons
+    function renderLinkPreview() {
+        if(!linkPreviewDiv) return;
+        if(linksArray.length === 0) {
+            linkPreviewDiv.innerHTML = `<div class="badge">➕ Add links above to see them here</div>`;
+        } else {
+            linkPreviewDiv.innerHTML = linksArray.map(link => `
+                <a href="${link.url}" target="_blank" class="preview-link-btn"><i class="fas fa-external-link-alt"></i> ${escapeHtml(link.label)}</a>
+            `).join('');
+        }
+    }
+
+    function updateProfilePreview() {
+        previewAvatar.src = profile.avatar;
+        previewName.innerText = profile.name;
+        previewTitle.innerText = profile.title;
+        previewBio.innerText = profile.bio.length > 60 ? profile.bio.substring(0,57)+"..." : profile.bio;
+    }
+
+    // ANALYTICS RENDER
+    function renderAnalytics() {
+        totalViewsSpan.innerText = totalViews;
+        if(viewers.length === 0) {
+            viewersContainer.innerHTML = `<div class="badge">No profile views yet. Simulate to see magic.</div>`;
+            return;
+        }
+        viewersContainer.innerHTML = viewers.map(v => `
+            <div class="viewer-item">
+                <i class="fas fa-user-circle"></i> <strong>${escapeHtml(v.name)}</strong> · ${escapeHtml(v.location)} <span style="float:right; font-size:0.7rem;">${escapeHtml(v.timeAgo)}</span>
+            </div>
+        `).join('');
+    }
+
+    function addRandomProfileView() {
+        const fakeNames = ["Zara Wave", "Mike Drill", "Nina K.", "Chris Beat", "Ella Synth", "Dante Flow", "Ivy Lo-fi", "Omar Visual"];
+        const locations = ["Berlin", "Paris", "Tokyo", "Melbourne", "Toronto", "Seoul", "Amsterdam", "Lagos"];
+        const times = ["just now", "15 min ago", "1 hour ago", "today", "last night"];
+        const randName = fakeNames[Math.floor(Math.random() * fakeNames.length)];
+        const randLoc = locations[Math.floor(Math.random() * locations.length)];
+        const randTime = times[Math.floor(Math.random() * times.length)];
+        viewers.unshift({ name: randName, location: randLoc, timeAgo: randTime });
+        if(viewers.length > 12) viewers.pop();
+        totalViews++;
+        saveAnalytics();
+        renderAnalytics();
+    }
+
+    // BOOKING RENDER
+    function renderBookings() {
+        if(!bookingsContainer) return;
+        if(bookings.length === 0) {
+            bookingsContainer.innerHTML = `<div class="badge">📭 No booking requests yet. Send a test!</div>`;
+            return;
+        }
+        bookingsContainer.innerHTML = bookings.map((b, idx) => `
+            <div class="link-item" style="flex-direction:column; align-items:flex-start;">
+                <div style="display:flex; width:100%; justify-content:space-between;"><strong>${escapeHtml(b.client)}</strong> <button class="small secondary" onclick="deleteBooking(${idx})"><i class="fas fa-trash"></i></button></div>
+                <div style="font-size:0.75rem;">📅 ${b.date} at ${b.time} · ✉️ ${escapeHtml(b.email)}</div>
+                <div style="font-size:0.7rem; opacity:0.7;">💬 ${escapeHtml(b.message.substring(0,70))}</div>
+            </div>
+        `).join('');
+    }
+
+    window.deleteBooking = function(idx) {
+        bookings.splice(idx, 1);
+        saveBookings();
+        renderBookings();
+    }
+
+    function addBooking(event) {
+        event.preventDefault();
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const date = document.getElementById("bookingDate").value;
+        const time = document.getElementById("bookingTime").value.trim();
+        const msg = document.getElementById("bookingMsg").value.trim();
+        if(!name || !email || !date) {
+            alert("Please fill name, email and booking date");
+            return;
+        }
+        bookings.unshift({ client: name, email: email, date: date, time: time || "TBD", message: msg || "No additional note" });
+        if(bookings.length > 15) bookings.pop();
+        saveBookings();
+        renderBookings();
+        document.getElementById("bookingForm").reset();
+        // show toast-like feedback
+        const btn = document.getElementById("submitBookingBtn");
+        const original = btn.innerHTML;
+        btn.innerHTML = "<i class='fas fa-check'></i> Sent!";
+        setTimeout(() => btn.innerHTML = original, 1200);
+    }
+
+    // sync profile inputs -> save
+    function syncProfileFromInputs() {
+        profile.name = profileNameInput.value;
+        profile.title = profileTitleInput.value;
+        profile.avatar = profileAvatarInput.value;
+        profile.bio = profileBioInput.value;
+        saveProfile();
+        updateProfilePreview();
+        renderLinkManager(); // re-render preview cause profile fields updated
+    }
+
+    // Helper
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // add portfolio action
+    function addPortfolio() {
+        let imgUrl = document.getElementById("portfolioImgUrl").value.trim();
+        const title = document.getElementById("portfolioTitle").value.trim();
+        const cat = document.getElementById("portfolioCat").value.trim();
+        if(!imgUrl) imgUrl = "https://picsum.photos/id/20/300/200";
+        if(!title) {
+            alert("Please add a title for your artwork");
+            return;
+        }
+        portfolioItems.push({ imgUrl: imgUrl, title: title, category: cat || "Creative work" });
+        savePortfolio();
+        renderPortfolio();
+        // reset some fields but keep img placeholder
+        document.getElementById("portfolioTitle").value = "";
+        document.getElementById("portfolioCat").value = "";
+        document.getElementById("portfolioImgUrl").value = "https://picsum.photos/id/100/300/200";
+    }
+
+    function addCustomLink() {
+        let label = prompt("Link label (e.g., TikTok, Shop, Spotify):", "New link");
+        if(!label) return;
+        let url = prompt("Enter full URL (https://...)", "https://");
+        if(!url) return;
+        linksArray.push({ label: label.substring(0,25), url: url });
+        saveLinks();
+        renderLinkManager();
+    }
+
+    // Event listeners
+    document.getElementById("addPortfolioBtn")?.addEventListener("click", addPortfolio);
+    document.getElementById("addLinkBtn")?.addEventListener("click", addCustomLink);
+    document.getElementById("simulateViewBtn")?.addEventListener("click", () => { addRandomProfileView(); });
+    document.getElementById("bookingForm")?.addEventListener("submit", addBooking);
+    document.getElementById("clearBookingsBtn")?.addEventListener("click", () => { if(confirm("Delete all booking requests?")) { bookings = []; saveBookings(); renderBookings(); } });
+    profileNameInput?.addEventListener("input", syncProfileFromInputs);
+    profileTitleInput?.addEventListener("input", syncProfileFromInputs);
+    profileAvatarInput?.addEventListener("input", syncProfileFromInputs);
+    profileBioInput?.addEventListener("input", syncProfileFromInputs);
+    
+    // Initialize everything
+    loadData();
+    function renderAll() {
+        renderPortfolio();
+        renderLinkManager();
+        updateProfilePreview();
+        renderAnalytics();
+        renderBookings();
+    }
+    renderAll();
+    window.addEventListener("beforeunload", () => {
+        saveProfile(); saveLinks(); savePortfolio(); saveBookings(); saveAnalytics();
+    });
+</script>
+</body>
+</html>
